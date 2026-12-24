@@ -1,0 +1,146 @@
+{
+  "ui.glass_click": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/glass_click",
+        "preload": true
+      }
+    ]
+  },
+  "ui.glass_bind": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/glass_bind",
+        "preload": true
+      }
+    ]
+  },
+  "ui.glass_on": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/glass_on",
+        "preload": true
+      }
+    ]
+  },
+  "ui.glass_off": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/glass_off",
+        "preload": true
+      }
+    ]
+  },
+  "ui.wood_click": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/wood_click",
+        "preload": true
+      }
+    ]
+  },
+  "ui.wood_bind": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/wood_bind",
+        "preload": true
+      }
+    ]
+  },
+  "ui.wood_on": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/wood_on",
+        "preload": true
+      }
+    ]
+  },
+  "ui.wood_off": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/wood_off",
+        "preload": true
+      }
+    ]
+  },
+  "ui.water_click": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/water_click",
+        "preload": true
+      }
+    ]
+  },
+  "ui.water_bind": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/water_bind",
+        "preload": true
+      }
+    ]
+  },
+  "ui.water_on": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/water_on",
+        "preload": true
+      }
+    ]
+  },
+  "ui.water_off": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/water_off",
+        "preload": true
+      }
+    ]
+  },
+  "ui.synth_click": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/synth_click",
+        "preload": true
+      }
+    ]
+  },
+  "ui.synth_bind": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/synth_bind",
+        "preload": true
+      }
+    ]
+  },
+  "ui.synth_on": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/synth_on",
+        "preload": true
+      }
+    ]
+  },
+  "ui.synth_off": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/synth_off",
+        "preload": true
+      }
+    ]
+  },
+  "ui.wheel": {
+    "sounds": [
+      {
+        "name": "slime_catppuccin_bridge:ui/wheel_0",
+        "preload": true
+      },
+      {
+        "name": "slime_catppuccin_bridge:ui/wheel_1",
+        "preload": true
+      },
+      {
+        "name": "slime_catppuccin_bridge:ui/wheel_2",
+        "preload": true
+      }
+    ]
+  }
+}
