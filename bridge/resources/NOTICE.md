@@ -9,4 +9,5 @@ https://github.com/X-C-0/Catppuccin-Addon
 This 1.21.11 standalone build uses an independent renderer. It bundles neither Meteor Client nor Catppuccin Screenshot.
 The optional Chinese labels are drawn from the local SlimefunHelper translation for this project.
 The Slime module registry, settings, hotkeys and custom editors belong to SlimefunHelper.
-The original mod archives, game and fonts are not distributed here.
+The bundled Noto Sans SC variable font (assets/slime_catppuccin_bridge/fonts/NotoSansSC-VF.ttf) is licensed under the SIL Open Font License 1.1; see assets/slime_catppuccin_bridge/fonts/OFL.txt.
+The original mod archives and game are not distributed here.

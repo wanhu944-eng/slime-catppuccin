@@ -17,12 +17,22 @@ final class Canvas implements AutoCloseable {
     private static final FontRenderContext METRICS=new FontRenderContext(null,true,false);
     private static final class_2960 ID=class_2960.method_60655("slime_catppuccin_bridge","browser");
     private static Font chooseFont(){
-        var available=java.util.Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames(java.util.Locale.ROOT));
-        for(String s:List.of("Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei")){
-            if(!available.contains(s))continue;
-            Font f=new Font(s,Font.BOLD,16);
-            if(f.canDisplay('模'))return f;
-        }
+        // The game and some Java mobile launchers have no AWT fonts installed.
+        // Use a bundled OFL font first so every platform renders real glyphs.
+        try(var in=Canvas.class.getResourceAsStream("/assets/slime_catppuccin_bridge/fonts/NotoSansSC-VF.ttf")){
+            if(in!=null){
+                Font bundled=Font.createFont(Font.TRUETYPE_FONT,in);
+                if(bundled.canDisplay('模'))return bundled.deriveFont(Font.BOLD,16f);
+            }
+        }catch(Exception|LinkageError ignored){}
+        try{
+            var available=java.util.Arrays.asList(GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames(java.util.Locale.ROOT));
+            for(String s:List.of("Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei")){
+                if(!available.contains(s))continue;
+                Font f=new Font(s,Font.BOLD,16);
+                if(f.canDisplay('模'))return f;
+            }
+        }catch(Exception|LinkageError ignored){}
         return new Font(Font.DIALOG,Font.PLAIN,16);
     }
     private static final java.util.Map<String,Double> widths=new java.util.HashMap<>();
@@ -127,7 +137,10 @@ final class Canvas implements AutoCloseable {
         var t=g.getTransform();
         int size=Math.max(6,(int)Math.round(px*density));
         Font face=FONT.deriveFont((float)size);
-        if(face.canDisplayUpTo(s)!=-1)face=new Font(Font.DIALOG,Font.PLAIN,size);
+        if(face.canDisplayUpTo(s)!=-1){
+            Font dialog=new Font(Font.DIALOG,Font.PLAIN,size);
+            if(dialog.canDisplayUpTo(s)==-1)face=dialog;
+        }
         int left=(int)Math.round(t.getTranslateX()+t.getScaleX()*x);
         int baseline=(int)Math.round(t.getTranslateY()+t.getScaleY()*cy+size*.37);
         g.setTransform(new java.awt.geom.AffineTransform());

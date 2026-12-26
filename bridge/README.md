@@ -1,11 +1,11 @@
-# Slime • Catppuccin 独立版 1.6.3
+# Slime • Catppuccin 独立版 1.6.4
 
 本版仅用于 Minecraft 1.21.11 Fabric。需要 Java 21 或更高版本、Fabric Loader 0.19.2 或更高版本、Fabric API 和对应游戏版本的 SlimefunHelper。Meteor Client 与 Catppuccin Screenshot 均为可选，未安装时也能使用全部独立界面动效。
 
 ## 安装
 
 1. 退出游戏，移出原来的 slime-catppuccin 界面插件，保留 SlimefunHelper 本体和配置。新旧插件使用相同的模组 ID，只能放一份。
-2. 将 `slime-catppuccin-standalone-1.6.3+mc1.21.11.jar` 放入相应实例的 `mods` 目录。
+2. 将 `slime-catppuccin-standalone-1.6.4+mc1.21.11.jar` 放入相应实例的 `mods` 目录。
 3. 启动后用原 Slime 界面快捷键打开面板。已有 Meteor 和主题插件可以保留。
 
 支持 SlimefunHelper `>= 1.1.7.2`（不设版本上限），已在 1.2.2.4 与 1.2.3.1 上验证。中文环境下使用内置标签，已安装的本地同名翻译优先。后续新版本不会再被 Fabric 的版本上限拦截，但若 SlimefunHelper 发生破坏性 API 改动，仍可能需要更新模组。
@@ -16,7 +16,7 @@
 
 ## 界面说明
 
-按 1.5.0 的主题调整半透明窗口、标题栏、分类图标、文字、顶栏、底部提示、启用标记和组间距。游戏内不再对整个画面做模糊或压暗处理。面板底色的不透明度为 62%，背后有一层 40% 的阴影。默认使用紫色，可在“界面”切换颜色。优先选择本机的 Noto Sans SC 粗体，缺少该字体时会使用其他可用的本机字体，不捆绑字体文件。
+按 1.5.0 的主题调整半透明窗口、标题栏、分类图标、文字、顶栏、底部提示、启用标记和组间距。游戏内不再对整个画面做模糊或压暗处理。面板底色的不透明度为 62%，背后有一层 40% 的阴影。默认使用紫色，可在“界面”切换颜色。界面内置 Noto Sans SC 字体（SIL OFL 1.1，见 `resources/assets/slime_catppuccin_bridge/fonts/OFL.txt`），不再依赖本机安装的中文字体；这修复了 PojavLauncher / Fold Craft Launcher 等缺少 AWT 系统字体时文字显示为方框的问题。
 
 ## 操作与迁移
 
@@ -34,6 +34,6 @@
 python build.py "D:\MC\versions\1.21.11-Fabric" "D:\deps\SlimefunHelper-1.21.11-1.2.2.4.jar" 1.21.11
 ```
 
-产物写到同级 build 目录。构建不联网，不修改实例。动画绘制、输入和贴图上传代码在 src，Slime 适配、声音与夜湖代码在 shared。资源内含 19 个音效文件，无需运行可选的音效生成脚本。
+产物写到同级 build 目录。构建不联网，不修改实例。动画绘制、输入和贴图上传代码在 src，Slime 适配、声音与夜湖代码在 shared。资源内含 19 个音效文件和内置的 Noto Sans SC 字体，无需运行可选的音效生成脚本。
 
 许可证为 GPL-3.0-only，详见 resources/LICENSE 与 resources/NOTICE.md。

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "slime_catppuccin_bridge",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "name": "Slime • Catppuccin Standalone",
   "description": "SlimefunHelper module browser with independent colors, a matching animated startup landscape and configurable hover, UI and hotkey sounds.",
   "environment": "client",
