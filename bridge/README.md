@@ -1,14 +1,14 @@
-# Slime • Catppuccin 独立版 1.6.2
+# Slime • Catppuccin 独立版 1.6.3
 
 本版仅用于 Minecraft 1.21.11 Fabric。需要 Java 21 或更高版本、Fabric Loader 0.19.2 或更高版本、Fabric API 和对应游戏版本的 SlimefunHelper。Meteor Client 与 Catppuccin Screenshot 均为可选，未安装时也能使用全部独立界面动效。
 
 ## 安装
 
 1. 退出游戏，移出原来的 slime-catppuccin 界面插件，保留 SlimefunHelper 本体和配置。新旧插件使用相同的模组 ID，只能放一份。
-2. 将 `slime-catppuccin-standalone-1.6.2+mc1.21.11.jar` 放入相应实例的 `mods` 目录。
+2. 将 `slime-catppuccin-standalone-1.6.3+mc1.21.11.jar` 放入相应实例的 `mods` 目录。
 3. 启动后用原 Slime 界面快捷键打开面板。已有 Meteor 和主题插件可以保留。
 
-支持 SlimefunHelper 1.1.7.2、1.2.1.1 至 1.2.1.3、1.2.2.1 至 1.2.2.6。中文环境下使用内置标签，已安装的本地同名翻译优先。
+支持 SlimefunHelper `>= 1.1.7.2`（不设版本上限），已在 1.2.2.4 与 1.2.3.1 上验证。中文环境下使用内置标签，已安装的本地同名翻译优先。后续新版本不会再被 Fabric 的版本上限拦截，但若 SlimefunHelper 发生破坏性 API 改动，仍可能需要更新模组。
 
 ## 进服署名
 
