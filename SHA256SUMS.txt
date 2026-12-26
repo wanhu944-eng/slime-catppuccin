@@ -1,4 +1,8 @@
+9ff0c6f134e33d1f82969269c11cd21d6b59320c1031a485453db5ff31061b44  slime-catppuccin-standalone-1.6.4+mc1.21.1.jar
+872d89c3cde7ee6bb4c921846a0a9d7a2d9f2580cf1e4127d76f831d72f00a20  slime-catppuccin-standalone-1.6.4+mc1.21.4.jar
 afbb17420cbb2a907a5fdca7765c312ebdf4a562e701f9a0c53e2037146f0a9a  slime-catppuccin-standalone-1.6.4+mc1.21.11.jar
+6c55e0aa265f4e8ee630e4534ec46c34b12ff8eed4a0b0c1cf7ae41b1f6b48e4  slime-catppuccin-standalone-1.6.4-multi-source.zip
 91e9b85fe31b5a038a88f0bb1571b458b7e72706a7d5798bfd721cd161e4151e  slime-catppuccin-standalone-1.6.4+mc1.21.11-source.zip
+0774a0deaedbbb53db16dcbf34c7827dc7df5231b907634d0266bc31bfa70855  安装与兼容性.md
+8eb090aaa473cc8dd2b3ac2c6b76b93bb15bf96e92ef0414886a05f115bbbab7  安装与验证.md
 0b8d9c2e34a964c211e9920ae95ec511c057bf3e3e8297d691e75837dca9e838  进游戏署名实测.png
-9fc9d23d85335f22794116b2e13c5d0c19d2dffead8ed83fc7e7b06bf96ddde3  安装与验证.md

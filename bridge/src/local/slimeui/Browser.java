@@ -9,7 +9,7 @@ import static local.slimeui.SlimeUI.*;
 import static local.slimeui.Canvas.*;
 import static local.slimeui.UiAudio.*;
 
-final class Browser extends class_437 {
+final class Browser extends InputScreen {
     enum Page{
         MODULES("模块"), CONFIG("配置"), THEME("界面"), KEYS("快捷键"), FRIENDS("好友"),
         MACROS("命令宏"), RESOURCES("资源"), PATH("Baritone"), STARS("收藏"), FIND("搜索");
@@ -86,8 +86,7 @@ final class Browser extends class_437 {
         long now=class_156.method_658();tipDue=now+500;
         if(hover!=null&&now-last>=28&&UiAudio.wheel())last=now;
     }
-    @Override public boolean method_25402(class_11909 e,boolean twice){
-        double x=e.comp_4798(),y=e.comp_4799();int button=e.method_74245();
+    @Override boolean pointerDown(double x,double y,int button){
         if(closing!=0)return true;
         down=true;
         if(listen!=null){held.add(KeyCode.getKeyCodeFromMouseAction(button));finish(false);return true;}
@@ -112,13 +111,11 @@ final class Browser extends class_437 {
             var done=sliderEnd;sliderEnd=null;done.run();
         }
     }
-    @Override public boolean method_25403(class_11909 e,double dx,double dy){
-        double x=e.comp_4798(),y=e.comp_4799();int button=e.method_74245();
+    @Override boolean pointerDrag(double x,double y,int button){
         if(button==0&&down&&(layout.started()||sliding!=null))drag(normX(x),norm(y));
         return true;
     }
-    @Override public boolean method_25406(class_11909 e){
-        double x=e.comp_4798(),y=e.comp_4799();int button=e.method_74245();
+    @Override boolean pointerUp(double x,double y,int button){
         if(button==0&&(layout.started()||sliding!=null)){
             drag(normX(x),norm(y));
             layout.release(ui.mx,ui.my,ui.h);endSlide();clearHover();
@@ -133,9 +130,8 @@ final class Browser extends class_437 {
         }
         return true;
     }
-    @Override public boolean method_25404(class_11908 e){
+    @Override boolean keyDown(int key,int mods){
         if(closing!=0)return true;
-        int key=e.comp_4795(),mods=e.comp_4797();
         if(entry!=null){entry.key(this,key,mods);return true;}
         if(layout.started()||sliding!=null){
             if(key==256){layout.cancel();endSlide();down=false;clearHover();}
@@ -164,23 +160,24 @@ final class Browser extends class_437 {
             if(page==Page.KEYS)filter=input;else query=input;
             offsets.remove("list");clearHover();return true;
         }
-        return super.method_25404(e);
+        return false;
     }
-    @Override public boolean method_25400(class_11905 e){
-        int code=e.comp_4793();
+    @Override boolean input(String text,int mods){
+        boolean printable=!text.isEmpty()&&(mods&2)==0;
         if(entry!=null){
-            if(e.method_74227()&&(e.comp_4794()&2)==0)entry.append(e.method_74226());
+            if(printable)entry.append(text);
             ui.dirty=true;return true;
         }
-        if(listen==null&&detail==null&&(page==Page.FIND||page==Page.KEYS)&&Character.isValidCodePoint(code)&&e.method_74227()&&(e.comp_4794()&2)==0){
-            if(page==Page.KEYS){if(filter.length()<100)filter+=e.method_74226();}
-            else if(query.length()<100)query+=e.method_74226();offsets.remove("list");clearHover();return true;
+        if(listen==null&&detail==null&&(page==Page.FIND||page==Page.KEYS)&&printable){
+            if(page==Page.KEYS){if(filter.length()<100)filter+=text;}
+            else if(query.length()<100)query+=text;
+            offsets.remove("list");clearHover();return true;
         }
-        return listen!=null||super.method_25400(e);
+        return listen!=null;
     }
-    @Override public boolean method_16803(class_11908 e){
-        if(listen==null)return super.method_16803(e);
-        if(held.contains(e.comp_4795()))finish(false);
+    @Override boolean keyUp(int key){
+        if(listen==null)return false;
+        if(held.contains(key))finish(false);
         return true;
     }
     private void paint(){
