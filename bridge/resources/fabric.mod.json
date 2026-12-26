@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "slime_catppuccin_bridge",
-  "version": "1.5.0+mc1.21.11",
-  "name": "Slime • Catppuccin",
+  "version": "1.6.2",
+  "name": "Slime • Catppuccin Standalone",
   "description": "SlimefunHelper module browser with independent colors, a matching animated startup landscape and configurable hover, UI and hotkey sounds.",
   "environment": "client",
   "license": "GPL-3.0-only",
@@ -13,13 +13,12 @@
     "fabricloader": ">=0.19.2",
     "java": ">=21",
     "minecraft": "1.21.11",
-    "meteor-client": ">=1.21.11-86 <1.21.12",
+    "fabric-api": "*",
     "slimefunhelper": [
       "1.1.7.2",
       ">=1.2.1.1 <=1.2.1.3",
       ">=1.2.2.1 <=1.2.2.6"
-    ],
-    "catppuccin-addon": "2.1.0-screenshot.5.1+mc1.21.11"
+    ]
   },
   "entrypoints": {
     "slimefunhelper": [

@@ -48,21 +48,28 @@ public final class SlimeUI {
     // Some releases ship English aliases for the translated keys. Prefer the user's
     // own locale entries in those versions, without replacing Minecraft's resources.
     private static Map<String,String> localLang=Map.of();
+    private static void readLabels(Reader in,Map<String,String> labels){
+        for(var pair:com.google.gson.JsonParser.parseReader(in).getAsJsonObject().entrySet()){
+            if(pair.getValue().isJsonPrimitive()&&pair.getValue().getAsJsonPrimitive().isString())
+                labels.put(pair.getKey(),pair.getValue().getAsString());
+        }
+    }
     private static void language(){
         localLang=Map.of();
         var code=class_310.method_1551().method_1526().method_4669();
         if(!code.matches("[a-zA-Z0-9_-]+"))return;
+        var map=new HashMap<String,String>();
+        if(code.equals("zh_cn")){
+            try(var bytes=SlimeUI.class.getResourceAsStream("/assets/slime_catppuccin_bridge/translations/zh_cn.json")){
+                if(bytes!=null)readLabels(new InputStreamReader(bytes,java.nio.charset.StandardCharsets.UTF_8),map);
+                map.putIfAbsent("widget.click-gui.module-name.Tasks.ConfigPreset","配置预设");
+            }catch(IOException|RuntimeException ex){SlimeCompat.warn("Chinese labels",ex);}
+        }
         var file=FabricLoader.getInstance().getGameDir().resolve("slimefunhelper/assets/slimefunhelper/lang/"+code+".json");
-        if(!Files.isRegularFile(file))return;
-        try(var in=Files.newBufferedReader(file)){
-            var map=new HashMap<String,String>();
-            var data=com.google.gson.JsonParser.parseReader(in).getAsJsonObject();
-            for(var pair:data.entrySet()){
-                if(pair.getValue().isJsonPrimitive()&&pair.getValue().getAsJsonPrimitive().isString())
-                    map.put(pair.getKey(),pair.getValue().getAsString());
-            }
-            localLang=map;
+        if(Files.isRegularFile(file))try(var in=Files.newBufferedReader(file)){
+            readLabels(in,map);
         }catch(IOException|RuntimeException ex){SlimeCompat.warn("local language",ex);}
+        localLang=map;
     }
     static String tr(String key,String fallback){
         var local=localLang.get(key);
@@ -88,9 +95,13 @@ public final class SlimeUI {
     static String fit(String input,double available){
         String s=input;
         if(ClientView.width(s)<=available)return s;
-        while(!s.isEmpty() && ClientView.width(s+"…")>available)
-            s=s.substring(0,s.offsetByCodePoints(s.length(),-1));
-        return s+"…";
+        int low=0,high=s.codePointCount(0,s.length());
+        while(low<high){
+            int mid=(low+high+1)/2;
+            if(ClientView.width(s.substring(0,s.offsetByCodePoints(0,mid))+"…")<=available)low=mid;
+            else high=mid-1;
+        }
+        return s.substring(0,s.offsetByCodePoints(0,low))+"…";
     }
     static String compact(String s){return s.toLowerCase(Locale.ROOT).replaceAll("[\\s_.-]+","");}
     static String label(SlimeCompat.Entry entry){

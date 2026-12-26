@@ -1,39 +1,39 @@
-# Slime • Catppuccin 1.5.0
+# Slime • Catppuccin 独立版 1.6.2
 
-适用于 Fabric 的独立 SlimefunHelper 界面插件。一个实例只放对应 Minecraft 版本的一份 `slime-catppuccin` JAR。升级时先移出旧版界面插件。保留 SlimefunHelper 本体、Fabric API 和原配置文件。
+本版仅用于 Minecraft 1.21.11 Fabric。需要 Java 21 或更高版本、Fabric Loader 0.19.2 或更高版本、Fabric API 和对应游戏版本的 SlimefunHelper。Meteor Client 与 Catppuccin Screenshot 均为可选，未安装时也能使用全部独立界面动效。
 
-| Minecraft | 支持的 SlimefunHelper | 界面依赖 |
-| --- | --- | --- |
-| 1.21.11 | 1.1.7.2、1.2.1.1 至 1.2.1.3、1.2.2.1 至 1.2.2.6 | Meteor Client 1.21.11-86 系列及 Catppuccin Screenshot 2.1.0-screenshot.5.1+mc1.21.11 |
-| 1.21.4 | 1.1.7.2、1.2.1.1 至 1.2.1.3、1.2.2.3 至 1.2.2.6 | 内置渲染器 |
-| 1.21.1 | 同 1.21.4 | 内置渲染器 |
+## 安装
 
-要求 Java 21 或更高版本及 Fabric Loader 0.19.2 或更高版本。SlimefunHelper 本体须对应当前 Minecraft 版本。1.21.11 请选中 Catppuccin Screenshot 主题，其他 Meteor 主题会继续打开 Slime 原界面。
+1. 退出游戏，移出原来的 slime-catppuccin 界面插件，保留 SlimefunHelper 本体和配置。新旧插件使用相同的模组 ID，只能放一份。
+2. 将 `slime-catppuccin-standalone-1.6.2+mc1.21.11.jar` 放入相应实例的 `mods` 目录。
+3. 启动后用原 Slime 界面快捷键打开面板。已有 Meteor 和主题插件可以保留。
 
-在 1.21.1 和 1.21.4，Slime 1.2.2.1 和 1.2.2.2 缺少 Indigo 的部分映射。只加载 Fabric API 与对应 Slime 本体也会在初始化时出现相同错误。这两个游戏版本的构建在 Fabric 解析依赖时就会排除这四种组合。推荐同一游戏版本的 Slime 1.2.2.4 或 1.2.2.6。
+支持 SlimefunHelper 1.1.7.2、1.2.1.1 至 1.2.1.3、1.2.2.1 至 1.2.2.6。中文环境下使用内置标签，已安装的本地同名翻译优先。
 
-## 使用
+## 进服署名
 
-- 用 Slime 自己的界面快捷键打开面板。左键切换功能，右键进入设置，Ctrl + F 搜索，Esc 返回。1.21.11 在模块设置中点星标收藏。1.21.1 和 1.21.4 也可中键收藏。
-- 在“界面”页改配色或操作音效。主题、收藏与音量沿用 `config/slime-screenshot-ui.properties`。1.21.11 继续保存面板位置，两个旧版游戏采用固定分栏并保存折叠状态。
-- 初次加载时，夜湖背景跟随主题色。游戏继续绘制原有文字与标志，并负责进度和完成回调。重载资源包仍使用游戏本身的界面。
-- 鼠标进入新的功能行时触发一次拨轮声，最短间隔 28 毫秒。默认相对音量为 78%，已有设置优先。19 段内置音频对应 17 个声音事件。Slime 1.2.2.2 起提供本地音频接口，界面还可选取 `slimefunhelper/assets/slimefunhelper/sounds/ui` 中已由游戏加载的小写 OGG 文件。早期 Slime 使用内置音效。
-- 界面读取 Slime 模块的真实设置与显示条件。对应语言的本地翻译文件（如 `slimefunhelper/assets/slimefunhelper/lang/zh_cn.json`）可补充中文显示。没有该文件时使用游戏和 Slime 本身提供的文本。
-- 1.21.1 和 1.21.4 可直接编辑布尔值、按键和普通枚举。复杂参数点“高级编辑”交给 Slime 原生编辑器。字体使用系统中可用的中文字体，部分控件和位置与 Meteor 版有差别。
+进入单人世界或加入服务器时，客户端会在自己的聊天框中显示一次 `[Slime] Catppuccin UI 已加载 · 出品人 L___0`。前缀使用主题色，名字使用金色。重生和维度切换不会重复提示，断开后重新进入会再次显示。插件只调用本地聊天栏，不会发消息到公屏。
 
-## 源码与构建
+## 界面说明
 
-- `shared` 负责 Slime 插件入口、旧版界面入口、设置与翻译适配、音频、通用夜湖动画。Slime 1.1.7.2 只通过旧入口打开。1.2.x 支持插件生命周期。通过运行时检测读取旧版嵌套及新版独立的 WrapperConfigRef，分组信息不可用时按原顺序显示。
-- `src` 提供 Minecraft 1.21.11 的 Meteor 界面。`portable` 提供两个旧版游戏的独立界面。`adapters` 分别处理 Minecraft 1.21.1 和 1.21.4 的纹理写入和绘制。
-- Windows 构建需要支持 Java 21 的 JDK 与 Python 3.10 或更高版本。示例使用已启动过的 Fabric 独立实例，包含版本 JSON、游戏 JAR、`.fabric/remappedJars` 以及共用的 `libraries` 文件夹。编译参考版本固定采用该游戏版本的 Slime 1.2.2.4。它无需放入实际游玩的 mods 文件夹。1.21.11 的 Meteor 和主题 JAR 从对应实例读取。
-- 在解压后的 `bridge` 目录执行所需命令，替换实例和依赖的本地路径。
+按 1.5.0 的主题调整半透明窗口、标题栏、分类图标、文字、顶栏、底部提示、启用标记和组间距。游戏内不再对整个画面做模糊或压暗处理。面板底色的不透明度为 62%，背后有一层 40% 的阴影。默认使用紫色，可在“界面”切换颜色。优先选择本机的 Noto Sans SC 粗体，缺少该字体时会使用其他可用的本机字体，不捆绑字体文件。
+
+## 操作与迁移
+
+- 左键切换，右键打开设置，中键收藏。Ctrl + F 搜索，Esc 返回。点击标题栏折叠或展开，按住拖动可移动面板。长列表可滚轮滚动，设置页标题左侧的书签可切换收藏。
+- 在“界面”调整配色、面板染色、点击与滑过拨轮音量。可用预设色、RGB 滑条或输入三位和六位十六进制颜色，按 Enter 或“应用”确认。正中显示的游戏标志仍由游戏绘制，夜湖启动背景跟随主题色。
+- 可在设置页修改常用开关、颜色、追踪选项、键位、网格位置、数值和文本。颜色和文本采用独立输入框，部分枚举用左右点击区域切换。复杂列表、自定义映射等特殊参数请用“高级编辑”打开 Slime 自己的编辑器。
+- 继承 `config/slime-screenshot-ui.properties` 的显式主题色、收藏、音量和已有面板位置。未指定颜色时使用默认紫色，独立版不会自动跟随 Meteor 的全局主题。新位置单独保存，重置布局保留主题与音量。
+- 动效包括 200 毫秒的行悬停渐变、300 毫秒的开关缓动、顶栏过渡和面板折叠动画。鼠标移出行时立即结束悬停高亮以免拖尾。拨轮音只由鼠标进入新行触发，最短间隔 28 毫秒。
+
+## 构建
+
+使用支持 Java 21 的 JDK 和 Python 3.10 或更高版本。在解压的 bridge 目录运行下列命令，将路径替换为本机路径。使用启动过的 Fabric 实例，其版本目录包含同名游戏 JAR、版本 JSON 和 `.fabric/remappedJars`，并从 `.minecraft/libraries` 读取库文件。编译参考依赖为 SlimefunHelper 1.2.2.4。
 
 ```powershell
 python build.py "D:\MC\versions\1.21.11-Fabric" "D:\deps\SlimefunHelper-1.21.11-1.2.2.4.jar" 1.21.11
-python build.py "D:\MC\versions\1.21.4-Fabric" "D:\deps\SlimefunHelper-1.21.4-1.2.2.4.jar" 1.21.4
-python build.py "D:\MC\versions\1.21.1-Fabric" "D:\deps\SlimefunHelper-1.21.1-1.2.2.4.jar" 1.21.1
 ```
 
-输出位于与 `bridge` 同级的 `build` 文件夹。构建过程只读取实例文件，不会自动下载安装依赖。声音已经包含在资源目录中。可选的 `make_sounds.py` 和 `make_wheel.py` 使用 NumPy 与 FFmpeg 重新合成音效。
+产物写到同级 build 目录。构建不联网，不修改实例。动画绘制、输入和贴图上传代码在 src，Slime 适配、声音与夜湖代码在 shared。资源内含 19 个音效文件，无需运行可选的音效生成脚本。
 
-插件使用 GPL-3.0-only。来源和许可见 `resources/NOTICE.md`、`resources/LICENSE`。发布包不包含 Minecraft、SlimefunHelper、Meteor 或主题插件的原始 JAR，不包含用户配置、语言文件或游戏标志。
+许可证为 GPL-3.0-only，详见 resources/LICENSE 与 resources/NOTICE.md。
