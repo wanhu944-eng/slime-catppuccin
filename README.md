@@ -90,6 +90,6 @@ python build.py "D:\MC\versions\1.21.11-Fabric" "D:\deps\SlimefunHelper-1.21.11-
 - 内置的 Noto Sans SC 字体使用 **SIL Open Font License 1.1**，许可文本见 [bridge/resources/assets/slime_catppuccin_bridge/fonts/OFL.txt](bridge/resources/assets/slime_catppuccin_bridge/fonts/OFL.txt)。
 - 本仓库不包含 Minecraft、SlimefunHelper、Meteor 或主题插件的原始 JAR，也不包含用户配置、语言文件或游戏标志。
 
-从 1.6.2 起，本仓库只维护 1.21.11 独立版；1.6.3 起 SlimefunHelper 依赖不设版本上限。旧的 1.5.0 / 1.6.2 / 1.6.3 Files 与 Release 已移除。
+从 1.6.2 起，本仓库只维护 1.21.11 独立版；1.6.3 起 SlimefunHelper 依赖不设版本上限。旧的 1.5.0 / 1.6.2 Files 与 Release 已移除；**1.6.3 的 Release 页面及附件保留**供回退下载（主分支文件仍为 1.6.4）。
 
 > 1.6.3 兼容性说明：依赖声明改为 `slimefunhelper >=1.1.7.2`，所以 Fabric 不会再用 `<=1.2.2.6` 拦截更新版本的 SlimefunHelper；1.2.3.1 已实测通过。后续版本只要保留现有插件接口就能直接尝试加载，反射适配会在部分接口变化时回退；如果 SlimefunHelper 发生破坏性 API 改动，仍可能需要更新模组。
